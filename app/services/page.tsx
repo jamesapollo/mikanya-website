@@ -42,6 +42,16 @@ const SERVICE_GROUPS = [
       { id: 'nanny', name: 'Day nanny', tag: 'Childcare · home visits', kes: 'from KES 1,800/day', desc: 'Vetted, referenced day nannies for infants and toddlers. Background-checked and first-aid trained.' },
     ],
   },
+  {
+    id: 'documents',
+    label: 'Documents & digital',
+    services: [
+      { id: 'kra', name: 'KRA services', tag: 'PIN · iTax returns · compliance', kes: 'from KES 500', desc: 'KRA PIN registration, iTax filing, annual returns and tax compliance certificates — handled by experienced agents.' },
+      { id: 'ecitizen', name: 'eCitizen services', tag: 'Applications · permits · certificates', kes: 'from KES 300', desc: 'eCitizen account setup and applications — birth certificates, good-conduct, business permits and other government paperwork.' },
+      { id: 'ntsa', name: 'NTSA services', tag: 'Licences · logbooks · transfers', kes: 'from KES 500', desc: 'Driving licence renewals, smart DL, logbook transfers and TIMS account support.' },
+      { id: 'design', name: 'Graphic design', tag: 'Logos · flyers · branding', kes: 'from KES 1,500', desc: 'Logos, flyers, social-media graphics and full brand kits from vetted designers.' },
+    ],
+  },
 ];
 
 type Service = (typeof SERVICE_GROUPS)[0]['services'][0];
@@ -63,7 +73,7 @@ export default function Services() {
               What we cover
             </span>
             <h1 className="display display-3" style={{ marginTop: 20 }}>
-              Eighteen managed categories.<br />
+              Two dozen managed categories.<br />
               <span className="muted">One associate per request.</span>
             </h1>
           </div>

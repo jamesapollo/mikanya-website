@@ -16,7 +16,8 @@ const ALL_SERVICES = [
   'Drivers', 'Motorcycle riders', 'Food delivery', 'Crew and labour support', 'Sand delivery',
   'Shopping & delivery', 'Attorney services', 'Hair specialists', 'Nail specialists',
   'Catering services', 'Chef / cook services', 'Cleaning services', 'Plumbing',
-  'Moving assistance', 'Day nanny',
+  'Moving assistance', 'Day nanny', 'KRA services', 'eCitizen services',
+  'NTSA services', 'Graphic design',
 ];
 
 const STEPS = [
@@ -143,8 +144,8 @@ function PhotoDrop({
   );
 }
 
-function RequestSubmitted({ data, reset }: { data: FormData; reset: () => void }) {
-  const ref = `MK-${Math.floor(Math.random() * 9000) + 1000}`;
+function RequestSubmitted({ data, reset, reference }: { data: FormData; reset: () => void; reference: string }) {
+  const ref = reference;
   return (
     <main className="container page-enter" style={{ paddingTop: 60, paddingBottom: 60 }}>
       <div
@@ -209,8 +210,31 @@ export default function Request() {
     phone: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [reference, setReference] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
   const update = (k: keyof FormData, v: FormData[keyof FormData]) =>
     setData((d) => ({ ...d, [k]: v }));
+
+  const submit = async () => {
+    setSending(true);
+    setError('');
+    try {
+      const res = await fetch('/api/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Something went wrong.');
+      setReference(json.ref);
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send your request. Please try again.');
+    } finally {
+      setSending(false);
+    }
+  };
 
   const canNext = () => {
     if (step === 1) return data.service && data.location && data.description.length > 10;
@@ -226,8 +250,11 @@ export default function Request() {
     return (
       <RequestSubmitted
         data={data}
+        reference={reference}
         reset={() => {
           setSubmitted(false);
+          setError('');
+          setReference('');
           setStep(1);
           setData({ service: '', location: '', description: '', photos: [], date: '', time: 'Morning (08:00 - 12:00)', budget: '', urgency: 'standard', payment: 'M-Pesa', name: '', email: '', phone: '' });
         }}
@@ -483,9 +510,9 @@ export default function Request() {
                 </div>
                 <div style={{ fontSize: 13, color: 'var(--zinc-600)' }}>
                   By submitting you agree to our{' '}
-                  <a href="#" style={{ color: 'var(--zinc-900)', textDecoration: 'underline' }}>terms</a>{' '}
+                  <Link href="/terms" style={{ color: 'var(--zinc-900)', textDecoration: 'underline' }}>terms</Link>{' '}
                   and{' '}
-                  <a href="#" style={{ color: 'var(--zinc-900)', textDecoration: 'underline' }}>privacy policy</a>.
+                  <Link href="/privacy" style={{ color: 'var(--zinc-900)', textDecoration: 'underline' }}>privacy policy</Link>.
                 </div>
               </div>
             )}
@@ -511,12 +538,32 @@ export default function Request() {
                   <span className="arrow-icon" />
                 </button>
               ) : (
-                <button className="btn btn-dark" onClick={() => setSubmitted(true)}>
-                  Submit request
-                  <span className="arrow-icon" />
+                <button
+                  className="btn btn-dark"
+                  onClick={submit}
+                  disabled={sending}
+                  style={sending ? { opacity: 0.6, pointerEvents: 'none' } : {}}
+                >
+                  {sending ? 'Sending…' : 'Submit request'}
+                  {!sending && <span className="arrow-icon" />}
                 </button>
               )}
             </div>
+            {error && (
+              <div
+                style={{
+                  marginTop: 16,
+                  padding: '12px 16px',
+                  borderRadius: 12,
+                  background: '#fef2f2',
+                  border: '1px solid #fecaca',
+                  color: '#b91c1c',
+                  fontSize: 13.5,
+                }}
+              >
+                {error}
+              </div>
+            )}
           </div>
         </div>
       </section>

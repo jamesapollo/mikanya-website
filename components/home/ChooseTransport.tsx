@@ -17,6 +17,11 @@ const CATEGORIES = [
     tag: "Catering · Hair · Beauty",
     image: "/images/categories/hospitality.jpg",
   },
+  {
+    label: "Documents & digital",
+    tag: "KRA · eCitizen · NTSA · Design",
+    image: "/images/categories/documents.jpg",
+  },
 ];
 
 export default function ChooseTransport() {

@@ -59,8 +59,9 @@ export default function Footer() {
           <div className="row" style={{ gap: 18 }}>
             <a className="tiny muted" href="#">Instagram</a>
             <a className="tiny muted" href="#">Facebook</a>
-            <a className="tiny muted" href="#">Terms</a>
-            <a className="tiny muted" href="#">Privacy</a>
+            <Link className="tiny muted" href="/child-safety">Child safety</Link>
+            <Link className="tiny muted" href="/terms">Terms</Link>
+            <Link className="tiny muted" href="/privacy">Privacy</Link>
           </div>
         </div>
       </div>

@@ -61,7 +61,8 @@ const SERVICE_LIST = [
   'Drivers', 'Motorcycle riders', 'Food delivery', 'Crew and labour support', 'Sand delivery',
   'Shopping & delivery', 'Attorney services', 'Hair specialists', 'Nail specialists',
   'Catering services', 'Chef / cook services', 'Cleaning services', 'Plumbing',
-  'Moving assistance', 'Day nanny',
+  'Moving assistance', 'Day nanny', 'KRA services', 'eCitizen services',
+  'NTSA services', 'Graphic design',
 ];
 
 const FAQ = [

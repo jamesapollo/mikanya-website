@@ -459,6 +459,42 @@ button { font-family: inherit; cursor: pointer; }
   .grid-mission { grid-template-columns: 1fr; gap: 24px; }
 }
 
+/* Legal / policy pages */
+.legal-prose p { margin: 0 0 14px; }
+.legal-prose p:last-child { margin-bottom: 0; }
+.legal-prose ul, .legal-prose ol {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.legal-prose li { padding-left: 2px; }
+.legal-prose a {
+  color: var(--zinc-900);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-prose strong { color: var(--zinc-900); font-weight: 600; }
+.legal-toc { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.legal-toc a {
+  font-size: 14px;
+  color: var(--zinc-600);
+  line-height: 1.4;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.legal-toc a:hover { color: var(--zinc-900); }
+.legal-callout {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--amber-50);
+  border: 1px solid var(--amber-100);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--zinc-700);
+}
+.legal-callout strong { color: var(--zinc-900); }
+
 /* Responsive section spacing */
 @media (max-width: 768px) {
   .mt-section { margin-top: 60px !important; }
